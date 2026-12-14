@@ -1,11 +1,12 @@
 /* Mostafa Essam portfolio — "Ask me anything" assistant.
-   Self-contained: injects its own styles and markup, answers only from the
-   profile facts below, in the first person, and never invents an answer.
-   No network calls, no keys, no external service. */
+   Conversational assistant: a free, keyless public model answers free-form
+   questions, and a local profile engine answers instantly and takes over when
+   the model is rate limited. Nothing is invented: every fact comes from the
+   profile below, and unknown things are admitted, never guessed.
+   No API key, no backend, no account. */
 (function () {
   'use strict';
 
-  /* ---------- styles ---------- */
   var AI_CSS = `.ai-shell { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
 @media (min-width: 640px) { .ai-shell { right: 20px; bottom: 20px; } }
 
@@ -77,7 +78,6 @@
   st.textContent = AI_CSS;
   document.head.appendChild(st);
 
-  /* ---------- markup: replaces the old canned "Portfolio Guide" bubble ---------- */
   var oldFab = document.getElementById('guideButton');
   if (oldFab) {
     var oldWrap = oldFab.closest('div.fixed');
@@ -102,7 +102,7 @@
         <input id="aiInput" type="text" name="q" placeholder="Ask me anything…" aria-label="Your question" maxlength="300">
         <button type="submit" class="ai-send" aria-label="Send question"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
       </form>
-      <p class="ai-note">An AI assistant, not Mostafa typing live. It answers only from his profile — for anything else, email him.</p>
+      <p class="ai-note">An AI assistant, not Mostafa typing live. Answers come from his own profile — please don't share anything private here.</p>
     </section>
 
     <button id="aiLauncher" class="ai-fab" aria-expanded="false" aria-controls="aiPanel" aria-label="Ask me anything — opens Mostafa's AI assistant">
@@ -152,17 +152,17 @@ var AI_KB = [
         ar:"أهم اللي تستحق تفتحها: LIFELOOP، محاكي مستوطنة على المريخ بالـ3D لمسابقة NASA Space Apps؛ NEXUS، مساعد بصري بالذكاء الاصطناعي للمكفوفين؛ وDON'T LOOK BACK، لعبة رعب من منظور الشخص الأول بتشتغل في المتصفح. وكمان روبوت توصيل مستقل تحت التنفيذ، والموقع ده اللي كاتبه بإيدي." },
     links:[{t:'LIFELOOP',u:'https://mostafa-essam-eng.github.io/Lifeloop-game/'},{t:'NEXUS',u:'https://mostafaessamdev.github.io/nexus/'},{t:"DON'T LOOK BACK",u:'https://mostafaessamdev.github.io/dont-look-back/'}] },
 
-  { id:'lifeloop', k:['lifeloop','life loop','mars','nasa','space apps','novaloop','nova loop','simulator','settlement','مسابقة ناسا','المريخ','ناسا'],
+  { id:'lifeloop', w:2.2, k:['lifeloop','life loop','mars','nasa','space apps','novaloop','nova loop','simulator','settlement','مسابقة ناسا','المريخ','ناسا'],
     a:{ en:"LIFELOOP is a 3D Mars settlement simulator I built with team NovaLoop for NASA Space Apps 2026. I was core developer: the 3D simulation, the game mechanics, and part of the research behind it. It's Three.js, and the science references came from NASA material. Selin Hamdy led the team.",
         ar:"LIFELOOP محاكي بالـ3D لمستوطنة على المريخ، عملته مع فريق NovaLoop في NASA Space Apps 2026. كنت المطوّر الأساسي: المحاكاة ثلاثية الأبعاد، ميكانيكا اللعبة، وجزء من البحث. مبني بـThree.js والمراجع العلمية من مواد ناسا. وقائدة الفريق سيلين حمدي." },
     links:[{t:'Play LIFELOOP',u:'https://mostafa-essam-eng.github.io/Lifeloop-game/'}] },
 
-  { id:'nexus', k:['nexus','blind','visually impaired','accessibility','ocr','describe a scene','visual assistant','read text','نيكسوس','المكفوفين','اعاقة','قراءة'],
+  { id:'nexus', w:2.2, k:['nexus','blind','visually impaired','accessibility','ocr','describe a scene','visual assistant','read text','نيكسوس','المكفوفين','اعاقة','قراءة'],
     a:{ en:"NEXUS is an accessibility app: point a camera or upload a photo and it describes the scene out loud, reads text in Arabic and English, and answers spoken questions about the picture. It's built for blind and low-vision users, and the whole interface works right-to-left in Arabic.",
         ar:"NEXUS تطبيق إتاحة: توجّه الكاميرا أو ترفع صورة، فيوصف المشهد بصوت عالي، ويقرأ النص بالعربي والإنجليزي، ويجاوب على أسئلة منطوقة عن الصورة. معمول للمكفوفين وضعاف البصر، والواجهة كلها من اليمين للشمال بالعربي." },
     links:[{t:'Open NEXUS',u:'https://mostafaessamdev.github.io/nexus/'},{t:'Source',u:'https://github.com/mostafaessamdev/nexus'}] },
 
-  { id:'dlb', k:["don't look back",'dont look back','horror','scary','game','torch','flashlight','levels','لعبة','رعب','العبة','جيم'],
+  { id:'dlb', w:2.0, k:["don't look back",'dont look back','horror','scary','game','torch','flashlight','levels','لعبة','رعب','العبة','جيم'],
     a:{ en:"DON'T LOOK BACK is a first-person horror game that runs in the browser: five levels, an enemy that hunts you, a torch whose battery you have to manage, full settings, and touch controls so it plays on a phone. It's Three.js with no art assets — every texture and model is generated in code.",
         ar:"DON'T LOOK BACK لعبة رعب من منظور الشخص الأول بتشتغل في المتصفح: خمس مراحل، عدو بيطاردك، كشاف لازم تدير بطاريته، إعدادات كاملة، وتحكم باللمس عشان تشتغل على الموبايل. بـThree.js من غير أي أصول فنية — كل التكستشر والموديلات متولّدة بالكود." },
     links:[{t:'Play in browser',u:'https://mostafaessamdev.github.io/dont-look-back/'}] },
@@ -171,12 +171,12 @@ var AI_KB = [
     a:{ en:"The autonomous delivery robot is a student engineering project: a chassis that moves on its own, avoids obstacles, and carries a robotic arm, with parts 3D printed. It's still in development, so I show it as in progress rather than finished.",
         ar:"روبوت التوصيل المستقل مشروع هندسي طلابي: شاسيه بيتحرك لوحده، بيتفادى العوائق، وشايل ذراع روبوتية، وبعض أجزائه مطبوعة 3D. لسه تحت التطوير، وعشان كده بعرضه كشغل جاري مش مكتمل." } },
 
-  { id:'pharosdrive', k:['pharos drive','campus game','gta','university game','driving game','لعبة الجامعة','جامعتي'],
+  { id:'pharosdrive', w:2.0, k:['pharos drive','campus game','gta','university game','driving game','لعبة الجامعة','جامعتي'],
     a:{ en:"Pharos Drive is a 3D driving game I built on a map of my own campus, with missions and a car shop. It's the project where I learned the most about game dev, and it's still being worked on.",
         ar:"Pharos Drive لعبة سواقة بالـ3D عملتها على خريطة جامعتي، فيها مهام ومحل عربيات. المشروع ده اللي اتعلمت منه أكتر حاجة في تطوير الألعاب، ولسه شغال عليه." },
     links:[{t:'Play Pharos Drive',u:'https://mostafaessamdev.github.io/pharos-drive/'}] },
 
-  { id:'bildisha', k:['bildisha','company','studio','agency','business','founder','owner','your company','شركة','استوديو','مؤسس','شركتك'],
+  { id:'bildisha', w:2.0, k:['bildisha','company','studio','agency','business','founder','owner','your company','شركة','استوديو','مؤسس','شركتك'],
     a:{ en:"Bildisha is a web and AI studio I founded in 2026 and own. It builds websites, web apps and AI assistants for small businesses that sell across borders — fixed price, fixed date, and the person you talk to is the person who builds it.",
         ar:"Bildisha استوديو ويب وذكاء اصطناعي أسسته في 2026 وبملكه. بيعمل مواقع وتطبيقات ويب ومساعدين بالذكاء الاصطناعي للشركات الصغيرة اللي بتبيع عبر الحدود — سعر ثابت وميعاد ثابت، واللي بتكلمه هو اللي بيبني." },
     links:[{t:'Visit Bildisha',u:'https://mostafaessamdev.github.io/bildisha/'}] },
@@ -186,7 +186,7 @@ var AI_KB = [
         ar:"بشتغل على مواقع وتطبيقات ويب من خلال Bildisha، ومنفتح للتدريب والتعاون الطلابي. قولي محتاج إيه وأنا أرجعللك بالنطاق وسعر ثابت. الإيميل أسرع طريق: mostafaessamm55@gmail.com." },
     links:[{t:'Email Mostafa',u:'mailto:mostafaessamm55@gmail.com'}] },
 
-  { id:'price', k:['price','cost','rate','how much','budget','fees','pricing','charge','what do you charge','site cost','سعر','تكلفة','بكام','فلوس'],
+  { id:'price', k:['price','cost','how much','budget','fees','pricing','charge','what do you charge','site cost','سعر','تكلفة','بكام','فلوس'],
     a:{ en:"I don't publish rates, because they depend on scope — a one-page site and a web app aren't the same job. Send me what you need and you'll get a fixed price before any work starts.",
         ar:"مش بنشر أسعار، لأنها بتعتمد على حجم الشغل — صفحة واحدة مش زي تطبيق ويب. ابعتلي اللي محتاجه، وهتاخد سعر ثابت قبل أي شغل يبدأ." },
     links:[{t:'Email Mostafa',u:'mailto:mostafaessamm55@gmail.com'}] },
@@ -196,7 +196,7 @@ var AI_KB = [
         ar:"الإيميل أفضل حاجة: mostafaessamm55@gmail.com. ولينكد إن وجيت هاب تحت في اللينكات، وأنا اللي برد على الرسايل بنفسي." },
     links:[{t:'Email',u:'mailto:mostafaessamm55@gmail.com'},{t:'LinkedIn',u:'https://www.linkedin.com/in/mostafa-essam-801929439/'},{t:'GitHub',u:'https://github.com/mostafa-essam-eng'}] },
 
-  { id:'phone', k:['phone','number','whatsapp','call you','mobile','text you','تليفون','رقم','واتساب','موبايل'],
+  { id:'phone', k:['phone','whatsapp','call you','mobile','text you','تليفون','رقم','واتساب','موبايل'],
     a:{ en:"I keep my phone off the page — email is the way to reach me: mostafaessamm55@gmail.com. I answer it myself.",
         ar:"بسيب تليفوني بره الصفحة — الإيميل هو طريق التواصل: mostafaessamm55@gmail.com. وأنا اللي بجاوب عليه." },
     links:[{t:'Email Mostafa',u:'mailto:mostafaessamm55@gmail.com'}] },
@@ -224,7 +224,7 @@ var AI_KB = [
         ar:"العربي لغتي الأولى وبشتغل بالإنجليزي. والموقع ليه نسخة عربية لو تحب تقراها بالعربي." },
     links:[{t:'العربية',u:'ar.html'}] },
 
-  { id:'location', k:['where','location','alexandria','egypt','city','based','remote','live','فين','اسكندرية','مصر','مكان'],
+  { id:'location', k:['where','location','alexandria','egypt','city','based','remote','فين','اسكندرية','مصر','مكان'],
     a:{ en:"I'm in Alexandria, Egypt, and I work remotely — most of Bildisha's clients are outside Egypt.",
         ar:"أنا في الإسكندرية، مصر، وبشتغل ريموت — معظم عملاء Bildisha بره مصر." } },
 
@@ -240,16 +240,16 @@ var AI_KB = [
     a:{ en:"I coded this site by hand — HTML, CSS and JavaScript on GitHub Pages, no template. The assistant you're talking to runs inside the page, so it answers instantly and costs nothing to run.",
         ar:"الموقع ده كاتبه بإيدي — HTML وCSS وJavaScript على GitHub Pages، من غير قوالب. والمساعد اللي بتكلمه شغال جوه الصفحة، عشان يجاوب فورًا ومن غير أي تكلفة." } },
 
-  { id:'cv', k:['cv','resume','download','pdf','document','سيرة ذاتية','سي في'],
+  { id:'cv', k:['cv','resume','pdf','document','سيرة ذاتية','سي في'],
     a:{ en:"There's no separate CV file — this page is the CV. If a process needs a document version, email me and I'll send one.",
         ar:"مفيش ملف سيرة ذاتية منفصل — الصفحة دي هي السيرة. لو محتاج نسخة ورقية لإجراء معين، ابعتلي إيميل وأنا أبعتها." },
     links:[{t:'Email Mostafa',u:'mailto:mostafaessamm55@gmail.com'}] },
 
-  { id:'grades', k:['gpa','grades','marks','results','score','درجات','معدل','نتايج'],
+  { id:'grades', k:['gpa','grades','marks','درجات','معدل','نتايج'],
     a:{ en:"I don't publish grades. What I can show you is the work: the projects on this page and the NASA Space Apps certificate.",
         ar:"مش بنشر الدرجات. اللي أقدر أوريه هو الشغل: المشاريع اللي في الصفحة وشهادة NASA Space Apps." } },
 
-  { id:'clients', k:['clients','customers','revenue','how many projects','how many clients','portfolio size','عملاء','مبيعات'],
+  { id:'clients', k:['how many clients','client numbers','how many customers','revenue','how many projects','portfolio size','كم عميل','عملاء','مبيعات'],
     a:{ en:"I don't publish client numbers or revenue. Bildisha is new — founded in 2026 — and the work speaks on its own page.",
         ar:"مش بنشر أرقام عملاء أو إيرادات. Bildisha لسه جديدة — اتأسست 2026 — والشغل بيتكلم عن نفسه في صفحتها." } },
 
@@ -359,10 +359,10 @@ function aiAnswer(text){
   }
 
   if (!best || bestScore < 1.4){
-    return { id:'fallback', text: AI_FALLBACK[lang], links:[{t: lang==='ar'?'ابعت إيميل':'Email Mostafa', u:'mailto:mostafaessamm55@gmail.com'}] };
+    return { id:'fallback', score: bestScore, confident:false, text: AI_FALLBACK[lang], links:[{t: lang==='ar'?'ابعت إيميل':'Email Mostafa', u:'mailto:mostafaessamm55@gmail.com'}] };
   }
 
-  var out = { id: best.id, text: best.a[lang] || best.a.en, links: best.links || [] };
+  var out = { id: best.id, score: bestScore, confident: bestScore >= 3.0, text: best.a[lang] || best.a.en, links: best.links || [] };
 
   // Two clear intents in one question ("what do you study and what have you built")
   var multi = / and | also | plus | كمان | و /.test(' ' + q + ' ');
@@ -374,7 +374,120 @@ function aiAnswer(text){
   return out;
 }
 
-var AI_CORE = { answer: aiAnswer, kb: AI_KB, chips: AI_CHIPS, norm: aiNorm };
+var AI_CHAT = [
+  { re:/(love you|i love|بحبك|احبك|أحبك|حبك|بعشقك)/, en:"That's kind of you 🙂 I'm his AI assistant, not him, but I'll take the compliment. Ask me about his work and I'll answer properly.", ar:"ده لطف منك 🙂 أنا مساعده الذكي مش هو، بس وصلت. اسألني عن شغله وأنا أجاوبك بجد." },
+  { re:/(how are you|كيفك|ازيك|إزيك|عامل ايه)/, en:"Running well, thanks. More useful: ask me about his projects, Bildisha, or what he is studying this term.", ar:"شغال تمام، شكرًا. الأهم: اسألني عن مشاريعه أو Bildisha أو بيدرس إيه الترم ده." },
+  { re:/(are you human|are you real|are you a person|انت حقيقي|انت انسان|إنت بشر)/, en:"No - I'm the AI assistant on this portfolio. If you want him directly, his email is mostafaessamm55@gmail.com and he answers it himself.", ar:"لا — أنا المساعد الذكي اللي في البورتفوليو. لو عايزه هو، إيميله mostafaessamm55@gmail.com وهو اللي بيرد." },
+  { re:/(stupid|useless|غبي|فاشل|زفت)/, en:"Fair enough. If you're here about work, tell me what you're building and I'll tell you how he would approach it.", ar:"ماشي. لو جاي بخصوص شغل، قولي بتعمل إيه وأنا أقولك هو هيتعامل معاه إزاي." },
+  { re:/(joke|نكتة|ضحكني)/, en:"I'm better at projects than punchlines. Ask me what he built for NASA and I'll make that interesting instead.", ar:"أنا أحسن في المشاريع من النكت. اسألني عمل إيه في ناسا وأنا أخليها مشوقة." },
+  { re:/(who made you|who built you|مين عملك|مين عاملك)/, en:"He did - I'm part of this site, coded into the page. The words come from a free public AI model; the facts come from his own profile.", ar:"هو — أنا جزء من الموقع ده ومكتوب في الصفحة. الكلام من موديل ذكاء اصطناعي عام ومجاني، والمعلومات من بياناته هو." },
+  { re:/(good job|nice site|حلو الموقع|الموقع حلو|عاش)/, en:"Thanks - he coded this site by hand. Want the short tour? Projects, Bildisha, or how to reach him.", ar:"شكرًا — هو كاتب الموقع بإيده. تحب جولة سريعة؟ المشاريع، Bildisha، أو إزاي تكلمه." }
+];
+
+function aiChatFallback(text){
+  var raw = String(text || '');
+  var lang = /[\u0600-\u06FF]/.test(raw) ? 'ar' : 'en';
+  var q = aiNorm(raw);
+  for (var i = 0; i < AI_CHAT.length; i++){
+    if (AI_CHAT[i].re.test(q)) return { id:'chat', text: AI_CHAT[i][lang], links: [] };
+  }
+  return {
+    id: 'chat-generic',
+    text: lang === 'ar'
+      ? 'مش متأكد من الحاجة دي بصراحة. اللي أقدر أتكلم فيه: مشاريعه، Bildisha، دراسته، وإزاي توصله — تحب نبدأ بإيه؟'
+      : "I'm not sure about that one, honestly. What I can talk about properly: his projects, Bildisha, his studies, and how to reach him - which would you like?",
+    links: [{ t: lang === 'ar' ? 'ابعت إيميل' : 'Email Mostafa', u: 'mailto:mostafaessamm55@gmail.com' }]
+  };
+}
+
+var AI_CORE = { chat: aiChatFallback, answer: aiAnswer, kb: AI_KB, chips: AI_CHIPS, norm: aiNorm };
+
+
+  /* ---------- conversational model layer ---------- */
+/* ===== Mostafa portfolio assistant — conversational layer =====
+   Free, keyless model endpoint (text.pollinations.ai, OpenAI-compatible).
+   No account, no key, no cost. Anonymous tier is rate limited per visitor IP
+   (about one reply every 45s), so every path has a local answer behind it. */
+var AI_PROFILE = [
+  'Mostafa Essam - engineering student and web developer in Alexandria, Egypt.',
+  '- Preparatory-year engineering student at Pharos University in Alexandria (foundation year: mathematics, mechanics, physics, engineering drawing, computer, perspective, critical thinking). Heading towards mechatronics and robotics.',
+  '- Interests: robotics and mechatronics, programming, engineering design (CAD, prototyping).',
+  '- Skills: C++ and Python for coursework and hardware; HTML, CSS and JavaScript for the web. Hardware he has used: Arduino, ESP32, Raspberry Pi 4, sensors, motor drivers, servos, a camera.',
+  '- Projects:',
+  '  * LIFELOOP - 3D Mars settlement simulator built with team NovaLoop for NASA Space Apps 2026. He was core developer (3D simulation, game mechanics, research). Three.js, real NASA references. Team lead: Selin Hamdy. Live at https://mostafa-essam-eng.github.io/Lifeloop-game/',
+  '  * NEXUS - AI visual assistant for blind and low-vision users: describes a camera frame or uploaded photo out loud, reads Arabic and English text, answers spoken questions, full right-to-left Arabic. Live at https://mostafaessamdev.github.io/nexus/',
+  "  * DON'T LOOK BACK - first-person browser horror game: five levels, an enemy that hunts you, a torch with a battery to manage, settings, touch controls. Three.js with no art assets. Live at https://mostafaessamdev.github.io/dont-look-back/",
+  '  * Pharos Drive - 3D driving game built on a map of his own campus, with missions and a car shop, still in progress. https://mostafaessamdev.github.io/pharos-drive/',
+  '  * Autonomous delivery robot - student project: autonomous movement, obstacle avoidance, a robotic arm, 3D printed parts, still in development.',
+  '  * This portfolio site - hand-coded HTML, CSS and JavaScript on GitHub Pages.',
+  '- Company: Bildisha, a web and AI studio he founded in 2026 and owns. It builds websites, web apps and AI assistants for small businesses that sell across borders. Fixed price, fixed date, and the person you talk to is the person who builds it. https://mostafaessamdev.github.io/bildisha/',
+  '- Certificate: NASA Space Apps 2026 participation certificate for LIFELOOP.',
+  '- Contact: mostafaessamm55@gmail.com, https://www.linkedin.com/in/mostafa-essam-801929439/, https://github.com/mostafa-essam-eng',
+  '- Languages: Arabic first, works in English.',
+  '- Availability: takes freelance website and web-app work through Bildisha, and is open to internships and student collaborations.',
+  '- Never published, never invent: prices, client counts, revenue, grades or GPA, delivery dates, personal details.'
+].join('\n');
+
+var AI_RULES = [
+  'You are the AI assistant embedded in Mostafa\'s portfolio site. The widget is labelled "Mostafa\'s AI assistant" and tells visitors he is not typing live.',
+  'Speak in the first person about Mostafa ("I study at Pharos", "I built NEXUS"), the way he would introduce himself. Never claim to be a human, and never claim he is typing.',
+  'Answer in the language the visitor used: Arabic question, Arabic answer (Egyptian-friendly); English question, English answer.',
+  'Use only the profile facts below. Never invent anything about him, his work, his numbers or his plans.',
+  'Never quote prices or delivery dates: say pricing depends on scope and that he sends a fixed price after hearing what is needed.',
+  'If you do not know something, say so in one short line, then offer what you do know or ask a useful follow-up. Never answer with only "email him" - keep the conversation going.',
+  'Be brief: 2 to 4 sentences. No headings, no bullet lists longer than three items, at most one emoji.',
+  'If someone is personal or flirty, stay warm and short, and mention his email only if they want to reach him directly.'
+].join('\n');
+
+var AI_MODEL = (function () {
+  var ENDPOINT = 'https://text.pollinations.ai/openai';
+  var cooldownUntil = 0;
+  var cache = {};
+
+  function available() { return Date.now() >= cooldownUntil; }
+
+  function key(msgs) {
+    return msgs.map(function (m) { return m.role + ':' + m.content; }).join('|').slice(0, 400);
+  }
+
+  function chat(history, question) {
+    var k = key(history.concat([{ role: 'user', content: question }]));
+    if (cache[k]) return Promise.resolve(cache[k]);
+
+    var messages = [{ role: 'system', content: AI_RULES + '\n\nPROFILE:\n' + AI_PROFILE }]
+      .concat(history.slice(-8))
+      .concat([{ role: 'user', content: question }]);
+
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+
+    return fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'openai', messages: messages, max_tokens: 400, temperature: 0.6 }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      clearTimeout(timer);
+      if (res.status === 402 || res.status === 429) {
+        cooldownUntil = Date.now() + 45000;
+        throw new Error('rate-limited');
+      }
+      if (!res.ok) throw new Error('http-' + res.status);
+      return res.json();
+    }).then(function (data) {
+      var text = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+      if (!text) throw new Error('empty');
+      text = String(text).trim();
+      cache[k] = text;
+      return text;
+    }).catch(function (err) {
+      clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  return { available: available, chat: chat, cooldownLeft: function () { return Math.max(0, cooldownUntil - Date.now()); } };
+})();
 
 
   /* ---------- chat UI ---------- */
@@ -391,7 +504,12 @@ var AI_CORE = { answer: aiAnswer, kb: AI_KB, chips: AI_CHIPS, norm: aiNorm };
 
   var started = false;
   var busy = false;
-  localize();
+  var history = [];
+
+  function remember(role, content) {
+    history.push({ role: role, content: content });
+    if (history.length > 10) history = history.slice(-10);
+  }
 
   function scrollDown() { logEl.scrollTop = logEl.scrollHeight; }
 
@@ -447,11 +565,46 @@ var AI_CORE = { answer: aiAnswer, kb: AI_KB, chips: AI_CHIPS, norm: aiNorm };
     input.value = '';
     busy = true;
     var t = typing();
-    window.setTimeout(function () {
+    var local = AI_CORE.answer(text);
+
+    function finish(ans) {
       if (t.parentNode) t.parentNode.removeChild(t);
-      addBot(AI_CORE.answer(text));
+      addBot(ans);
       busy = false;
-    }, 380);
+    }
+
+    // A confident profile answer is instant and costs no model quota.
+    if (local.confident) {
+      remember('user', text);
+      remember('assistant', local.text);
+      window.setTimeout(function () { finish(local); }, 320);
+      return;
+    }
+
+    var offline = function () {
+      var ans = (local.id !== 'fallback' && local.score >= 2.0) ? local : AI_CORE.chat(text);
+      remember('user', text);
+      remember('assistant', ans.text);
+      finish(ans);
+    };
+
+    if (typeof AI_MODEL === 'undefined' || !AI_MODEL.available()) {
+      window.setTimeout(offline, 360);
+      return;
+    }
+
+    AI_MODEL.chat(history, text).then(function (reply) {
+      remember('user', text);
+      remember('assistant', reply);
+      finish({ text: reply, links: [] });
+    }).catch(function () {
+      offline();
+    });
+  }
+
+  function chipLang() {
+    var lang = (document.documentElement.getAttribute('lang') || 'en').toLowerCase();
+    return lang.indexOf('ar') === 0 ? 'ar' : 'en';
   }
 
   function localize() {
@@ -460,15 +613,9 @@ var AI_CORE = { answer: aiAnswer, kb: AI_KB, chips: AI_CHIPS, norm: aiNorm };
     set('.ai-fab-label', 'اسألني أي حاجة');
     set('#aiPanel h2', 'المساعد الذكي لمصطفى');
     set('.ai-head p', 'بيجاوب من بياناته هو');
-    set('.ai-note', 'مساعد ذكاء اصطناعي، مش مصطفى اللي بيكتب دلوقتي. بيجاوب من بياناته بس — ولو محتاج حاجة تانية، ابعتله إيميل.');
-    var launcher = document.getElementById('aiLauncher');
+    set('.ai-note', 'مساعد ذكاء اصطناعي، مش مصطفى اللي بيكتب دلوقتي. بيجاوب من بياناته — وبلاش تكتب بيانات خاصة هنا.');
     if (launcher) launcher.setAttribute('aria-label', 'اسألني أي حاجة — يفتح المساعد الذكي لمصطفى');
     if (input) input.setAttribute('placeholder', 'اسألني أي حاجة…');
-  }
-
-  function chipLang() {
-    var lang = (document.documentElement.getAttribute('lang') || 'en').toLowerCase();
-    return lang.indexOf('ar') === 0 ? 'ar' : 'en';
   }
 
   function renderChips() {
@@ -487,8 +634,8 @@ var AI_CORE = { answer: aiAnswer, kb: AI_KB, chips: AI_CHIPS, norm: aiNorm };
     var ar = chipLang() === 'ar';
     addBot({
       text: ar
-        ? 'أهلاً — أنا المساعد الذكي بتاع مصطفى. بجاوب من بياناته هو، فاسألني عن مشاريعه أو دراسته أو Bildisha أو إزاي تكلمه.'
-        : "Hi — I'm Mostafa's AI assistant. I answer from his own profile, so ask about his projects, his studies, Bildisha, or how to reach him.",
+        ? 'أهلاً — أنا المساعد الذكي بتاع مصطفى. اسألني أي حاجة: مشاريعه، Bildisha، دراسته، أو إزاي تشتغل معاه.'
+        : "Hi — I'm Mostafa's AI assistant. Ask me anything: his projects, Bildisha, his studies, or what it's like to work with him.",
       links: []
     });
   }
@@ -510,6 +657,7 @@ var AI_CORE = { answer: aiAnswer, kb: AI_KB, chips: AI_CHIPS, norm: aiNorm };
     if (panel.classList.contains('hidden')) open(); else close();
   }
 
+  localize();
   launcher.addEventListener('click', toggle);
   if (closeBtn) closeBtn.addEventListener('click', close);
   form.addEventListener('submit', function (e) {
