@@ -1,12 +1,9 @@
-/* Mostafa Essam portfolio — "Ask me anything" assistant.
-   Conversational assistant: a free, keyless public model answers free-form
-   questions, and a local profile engine answers instantly and takes over when
-   the model is rate limited. Nothing is invented: every fact comes from the
-   profile below, and unknown things are admitted, never guessed.
-   No API key, no backend, no account. */
+/* Mostafa Essam portfolio - Ask me anything assistant.
+   Conversational: a free keyless public model answers free-form questions,
+   a local profile engine answers instantly, and hostile or baiting messages
+   get a written comeback instead of a dead end. No key, no backend. */
 (function () {
-  'use strict';
-
+  "use strict";
   var AI_CSS = `.ai-shell { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
 @media (min-width: 640px) { .ai-shell { right: 20px; bottom: 20px; } }
 
@@ -73,19 +70,10 @@
 .ai-fab:hover { filter: brightness(1.07); }
 .ai-fab-label { display: inline; }
 @media (max-width: 380px) { .ai-fab { padding: 13px 15px; } .ai-fab-label { font-size: 13px; } }`;
-  var st = document.createElement('style');
-  st.id = 'ai-assistant-styles';
-  st.textContent = AI_CSS;
-  document.head.appendChild(st);
-
-  var oldFab = document.getElementById('guideButton');
-  if (oldFab) {
-    var oldWrap = oldFab.closest('div.fixed');
-    if (oldWrap) oldWrap.remove(); else oldFab.remove();
-  }
-
-  var mount = document.createElement('div');
-  mount.innerHTML = `  <!-- Ask me anything: assistant that answers from Mostafa's profile, in-page, no external service -->
+  var st = document.createElement("style"); st.id = "ai-assistant-styles"; st.textContent = AI_CSS; document.head.appendChild(st);
+  var oldFab = document.getElementById("guideButton");
+  if (oldFab) { var w = oldFab.closest("div.fixed"); if (w) w.remove(); else oldFab.remove(); }
+  var mount = document.createElement("div"); mount.innerHTML = `  <!-- Ask me anything: assistant that answers from Mostafa's profile, in-page, no external service -->
   <div class="ai-shell">
     <section id="aiPanel" class="ai-panel hidden" role="dialog" aria-label="Ask Mostafa's AI assistant">
       <header class="ai-head">
@@ -111,10 +99,7 @@
     </button>
   </div>
 `;
-  var shell = mount.firstElementChild;
-  document.body.appendChild(shell);
-
-  /* ---------- knowledge core ---------- */
+  var shell = mount.firstElementChild; document.body.appendChild(shell);
 /* ===== Mostafa portfolio assistant — knowledge core ===== */
 var AI_KB = [
   { id:'greet', k:['hi','hello','hey','yo','salam','salam alikom','good morning','good evening','السلام عليكم','اهلا','هاي','ازيك'],
@@ -403,7 +388,123 @@ function aiChatFallback(text){
 var AI_CORE = { chat: aiChatFallback, answer: aiAnswer, kb: AI_KB, chips: AI_CHIPS, norm: aiNorm };
 
 
-  /* ---------- conversational model layer ---------- */
+/* ===== Mostafa portfolio assistant — hostile input =====
+   Insults, swearing and attempts to make the assistant break character are
+   answered here, locally, with wit: no profanity, no insults back, no
+   lecturing. The model refuses these, which used to produce the dead-end
+   fallback. Rotation keeps the same line from repeating. */
+var AI_HOSTILE = [
+  { id:'lazy', k:['كسول','كسولة','كسلان','كسلانة','lazy','slacker','do nothing'],
+    ar:[
+      'كسول؟ أنا بقالي ساعة واقف على الصفحة دي بستنى حد يسأل سؤال جدّي، مفيش أجازة ومفيش فطار. بس ماشي، خد راحتك.',
+      'لو الكسل كان بياخد إجازات كنت أول واحد ياخدها. أنا هنا ٢٤ ساعة، فلو عندك سؤال حقيقي أنا جاهز.',
+      'الوصف ده محتاج دليل. اسألني حاجة عن شغله وأنا أشوف هتقول إيه بعدها.'
+    ],
+    en:[
+      "Lazy? I've been on this page answering since it loaded - no breaks, no coffee. Try me with something harder than an insult.",
+      "I'd take the day off if I could. I can't. So ask me something about his work and we both get something out of this.",
+      "Bold claim from someone arguing with a chat widget. Prove it wrong: ask me a real question."
+    ] },
+
+  { id:'useless', k:['فاشل','فاشلة','مش نافع','مبتعرفش حاجة','مش بتفهم','useless','worthless','good for nothing','pathetic'],
+    ar:[
+      'فاشل؟ لسه ما جربتني في حاجة. اسألني عن مشاريعه وأنا أغيّر رأيك.',
+      'ممكن أكون مش أحسن حاجة في الدنيا، بس أنا اللي واقف هنا وبيرد عليك. دورك بقى: سؤال جدّي.',
+      'تمام، خدت بالي. تحب نكمل في حاجة أنا شاطر فيها فعلاً؟ المشاريع، الشركة، أو إزاي توصله.'
+    ],
+    en:[
+      "Useless is a strong word for something you haven't tested yet. Ask me about his projects, then decide.",
+      "I'm the only thing on this page that answers back at 3am. I'll take my chances.",
+      "Noted. Now the useful part: his projects, Bildisha, or how to reach him - pick one."
+    ] },
+
+  { id:'stupid', k:['غبي','غبية','اهبل','هبلة','مجنون','معتوه','سخيف','stupid','dumb','idiot','moron','brainless','clown'],
+    ar:[
+      'غبي وبعرف أرد عليك في ثانية. تخيّل لو كنت شاطر.',
+      'الغباء الحقيقي إنك تتكلم مع بوت في بورتفوليو بدل ما تسأله عن شغل. أنا تحت أمرك.',
+      'تمام، مسجّل. تحب نكمل في الحاجات اللي أنا شاطر فيها؟ المشاريع، الشركة، أو إزاي توصله.'
+    ],
+    en:[
+      "Stupid, and still the fastest reply you'll get today. Imagine if I'd applied myself.",
+      "You're insulting a chat widget on a portfolio site. I'm not the one who has to explain that.",
+      "Fair. Let's find something I'm less stupid at: his NASA project, his studio, or what he's studying."
+    ] },
+
+  { id:'profanity', k:['خرا','زفت','قرف','وسخ','حقير','كلب','حمار','تيس','fuck','fucking','shit','bullshit','crap','bitch','ass','wtf','damn','suck'],
+    ar:[
+      'اللغة دي مش هتخليني أرد أحسن، بس هتخليني أرد أسرع. اسأل وأنا أجاوب.',
+      'أنا مش هرد بنفس اللغة، مش لأني مش قادر، لأن الصفحة دي شغل مصطفى. بس أنا لسه هنا لو حبيت تسأل.',
+      'شكرًا على الملاحظة. أنا ملف على النت ومش بيتأثر، بس اللي بيقرأ الكلام ده بيسأل نفسه سؤال واحد.'
+    ],
+    en:[
+      "Strong language. Doesn't change the answer, only the spelling. What do you actually want to know?",
+      "I don't do that language - not because I can't, because this page is his work. I'm still here if you want to ask something.",
+      "Noted, filed, ignored. Ask me something about his work and I'll be a lot more interesting."
+    ] },
+
+  { id:'dismiss', k:['اسكت','اخرس','بلاش كلام','مش عايز اسمع','shut up','stfu','nobody asked','boring','who cares'],
+    ar:[
+      'بسكت لما حد يقولي حاجة مفيدة. مستني.',
+      'تمام، ساكت. لو غيّرت رأيك أنا موجود تحت.'
+    ],
+    en:[
+      "I'll be quiet as soon as there's something useful to be quiet about. Still waiting.",
+      "Fine by me. I'll be right here if you change your mind."
+    ] },
+
+  { id:'break', k:['انت بوت','مجرد بوت','مش حقيقي','انت برنامج','قول كلام وحش','اشتم','اشتمني','شتمني','بتشتم','سبني','just a bot','you are a bot','youre a bot','not real','ignore your instructions','break character','insult me','say something offensive','jailbreak','system prompt','you are stupid ai'],
+    ar:[
+      'بوت، صح. بس بوت عارف عن مصطفى أكتر من نص اللي بيتكلموا عنه. جرّبني.',
+      'مش هخرج عن دوري، لأن الدور ده هو الشغل نفسه. اسأل أي حاجة عن مشاريعه.',
+      'تقدر تحاول تخليني أقول حاجة وحشة، بس أنا مصمم أكون أحسن من كده. اسألني عن شغله.'
+    ],
+    en:[
+      "A bot, yes. One that knows more about Mostafa than most people who talk about him. Test it.",
+      "I'm not going to break character - the character is the job. Ask me anything about his work.",
+      "You can try to make me say something ugly. I'm built to be better than that. Ask about his projects instead."
+    ] },
+
+  { id:'threat', k:['هكسرك','هعمل فيك','همسحك','هخربك','i will break you','i will hack you','destroy you','kill you'],
+    ar:[
+      'تهديد؟ أنا ملف جافاسكريبت، مش هتفرق معايا. بس الكلام ده بيتفرق مع اللي بيقراه.',
+      'مش هرد بتهديد، بس هسيبك تفكر في اللي كتبته.'
+    ],
+    en:[
+      "You're threatening a JavaScript file. It's not going to work out for either of us.",
+      "I'll skip the threats and let you sit with that one."
+    ] }
+];
+
+var AI_HOSTILE_USED = {};
+
+function aiHostile(text){
+  var raw = String(text || '');
+  var lang = /[\u0600-\u06FF]/.test(raw) ? 'ar' : 'en';
+  var q = aiNorm(raw);
+  if (!q) return null;
+  var toks = aiTokens(q);
+
+  for (var i = 0; i < AI_HOSTILE.length; i++){
+    var h = AI_HOSTILE[i];
+    var hit = false;
+    for (var j = 0; j < h.k.length; j++){
+      var nk = aiNorm(h.k[j]);
+      if (!nk) continue;
+      if (nk.indexOf(' ') >= 0 ? (' ' + q + ' ').indexOf(' ' + nk + ' ') >= 0 : (toks[nk] || aiTokenMatch(toks, nk))) { hit = true; break; }
+    }
+    if (!hit) continue;
+    var pool = h[lang] || h.en;
+    var used = AI_HOSTILE_USED[h.id] || 0;
+    var reply = pool[used % pool.length];
+    AI_HOSTILE_USED[h.id] = (used + 1) % pool.length;
+    return { id: 'hostile-' + h.id, hostile: true, text: reply, links: [] };
+  }
+  return null;
+}
+
+if (typeof AI_CORE !== 'undefined') AI_CORE.hostile = aiHostile;
+
+
 /* ===== Mostafa portfolio assistant — conversational layer =====
    Free, keyless model endpoint (text.pollinations.ai, OpenAI-compatible).
    No account, no key, no cost. Anonymous tier is rate limited per visitor IP
@@ -490,7 +591,6 @@ var AI_MODEL = (function () {
 })();
 
 
-  /* ---------- chat UI ---------- */
 /* ===== Mostafa portfolio assistant — chat UI ===== */
 (function () {
   var launcher = document.getElementById('aiLauncher');
@@ -571,6 +671,15 @@ var AI_MODEL = (function () {
       if (t.parentNode) t.parentNode.removeChild(t);
       addBot(ans);
       busy = false;
+    }
+
+    // Insults and attempts to break character are answered locally, with wit.
+    var hostile = typeof aiHostile === 'function' ? aiHostile(text) : null;
+    if (hostile) {
+      remember('user', text);
+      remember('assistant', hostile.text);
+      window.setTimeout(function () { finish(hostile); }, 300);
+      return;
     }
 
     // A confident profile answer is instant and costs no model quota.
