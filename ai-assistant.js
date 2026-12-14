@@ -181,7 +181,7 @@ var AI_KB = [
         ar:"Bildisha استوديو ويب وذكاء اصطناعي أسسته في 2026 وبملكه. بيعمل مواقع وتطبيقات ويب ومساعدين بالذكاء الاصطناعي للشركات الصغيرة اللي بتبيع عبر الحدود — سعر ثابت وميعاد ثابت، واللي بتكلمه هو اللي بيبني." },
     links:[{t:'Visit Bildisha',u:'https://mostafaessamdev.github.io/bildisha/'}] },
 
-  { id:'hire', k:['hire','freelance','work with you','build me','quote','available','open to work','services','can you build','project for me','internship','collaborate on','اشتغل معاك','فريلانس','خدمات','شغل','تدريب'],
+  { id:'hire', k:['hire','freelance','work with you','build me','quote','available','open to work','services','can you build','project for me','internship','collaborate on','اشتغل معاك','فريلانس','خدمات','شغل','تدريب','تعملي موقع','هتعمللي','تبنيلي','ويب سايت'],
     a:{ en:"I take on website and web app work through Bildisha, and I'm open to internships and student collaborations. Tell me what you need and I'll come back with a scope and a fixed price. Email is the fastest route: mostafaessamm55@gmail.com.",
         ar:"بشتغل على مواقع وتطبيقات ويب من خلال Bildisha، ومنفتح للتدريب والتعاون الطلابي. قولي محتاج إيه وأنا أرجعللك بالنطاق وسعر ثابت. الإيميل أسرع طريق: mostafaessamm55@gmail.com." },
     links:[{t:'Email Mostafa',u:'mailto:mostafaessamm55@gmail.com'}] },
@@ -261,7 +261,7 @@ var AI_KB = [
     a:{ en:"Ask me about his studies, his projects, the studio, his skills, or how to reach him. I only answer from what's on his profile — if I don't know, I'll say so rather than invent something.",
         ar:"اسألني عن دراسته، مشاريعه، الاستوديو، مهاراته، أو إزاي تكلمه. بجاوب بس من اللي موجود في بياناته — ولو مش عارف، بقول مش عارف بدل ما أخترع." } },
 
-  { id:'age', k:['how old','your age','birthday','عندك كام سنة','سنك','كام سنة','عمرك'],
+  { id:'age', k:['how old','your age','birthday','عندك كام سنة','سنك','عمرك'],
     a:{ en:"I'm 20, in my first year of engineering at Pharos.",
         ar:"عندي 20 سنة، وفي أول سنة هندسة في فاروس." } },
 
@@ -310,6 +310,7 @@ function aiTokens(q){
     out[t] = 1;
     var s = aiStem(t);
     if (s) out[s] = 1;
+    if (t.indexOf('\u0627\u0644') === 0 && t.length > 4) out[t.slice(2)] = 1;
   });
   return out;
 }
@@ -390,6 +391,7 @@ var AI_CORE = { answer: aiAnswer, kb: AI_KB, chips: AI_CHIPS, norm: aiNorm };
 
   var started = false;
   var busy = false;
+  localize();
 
   function scrollDown() { logEl.scrollTop = logEl.scrollHeight; }
 
@@ -450,6 +452,18 @@ var AI_CORE = { answer: aiAnswer, kb: AI_KB, chips: AI_CHIPS, norm: aiNorm };
       addBot(AI_CORE.answer(text));
       busy = false;
     }, 380);
+  }
+
+  function localize() {
+    if (chipLang() !== 'ar') return;
+    var set = function (sel, txt) { var el = document.querySelector(sel); if (el) el.textContent = txt; };
+    set('.ai-fab-label', 'اسألني أي حاجة');
+    set('#aiPanel h2', 'المساعد الذكي لمصطفى');
+    set('.ai-head p', 'بيجاوب من بياناته هو');
+    set('.ai-note', 'مساعد ذكاء اصطناعي، مش مصطفى اللي بيكتب دلوقتي. بيجاوب من بياناته بس — ولو محتاج حاجة تانية، ابعتله إيميل.');
+    var launcher = document.getElementById('aiLauncher');
+    if (launcher) launcher.setAttribute('aria-label', 'اسألني أي حاجة — يفتح المساعد الذكي لمصطفى');
+    if (input) input.setAttribute('placeholder', 'اسألني أي حاجة…');
   }
 
   function chipLang() {
