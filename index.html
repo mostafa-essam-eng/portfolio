@@ -95,6 +95,39 @@
   }
   </script>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://mostafa-essam-eng.github.io/portfolio/#person",
+        "name": "Mostafa Essam",
+        "alternateName": "المهندس مصطفى عصام",
+        "jobTitle": "Founder",
+        "url": "https://mostafa-essam-eng.github.io/portfolio/",
+        "sameAs": [
+          "https://github.com/mostafa-essam-eng",
+          "https://www.linkedin.com/in/mostafa-essam-801929439/",
+          "https://mostafaessamdev.github.io/bildisha/"
+        ],
+        "worksFor": { "@id": "https://mostafaessamdev.github.io/bildisha/#organization" },
+        "founder": { "@id": "https://mostafaessamdev.github.io/bildisha/#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://mostafaessamdev.github.io/bildisha/#organization",
+        "name": "Bildisha",
+        "url": "https://mostafaessamdev.github.io/bildisha/",
+        "description": "Web and AI studio that designs and builds websites, web apps and AI assistants for small businesses selling across borders.",
+        "foundingDate": "2026",
+        "founder": { "@id": "https://mostafa-essam-eng.github.io/portfolio/#person" },
+        "knowsAbout": ["Web development", "Artificial intelligence", "Web applications"]
+      }
+    ]
+  }
+  </script>
+
   <style>
     * { box-sizing: border-box; }
     html { overflow-x: hidden; }
@@ -340,6 +373,8 @@
         <a href="#about" class="hover:text-cyan-400">About</a>
         <a href="#education" class="hover:text-cyan-400">Education</a>
         <a href="#projects" class="hover:text-cyan-400">Projects</a>
+        <a href="#certificates" class="hover:text-cyan-400">Certificates</a>
+        <a href="#bildisha" class="hover:text-cyan-400">Bildisha</a>
         <a href="#skills" class="hover:text-cyan-400">Interests</a>
         <a href="#contact" class="hover:text-cyan-400">Contact</a>
       </nav>
@@ -356,6 +391,8 @@
       <a class="block py-2" href="#about">About</a>
       <a class="block py-2" href="#education">Education</a>
       <a class="block py-2" href="#projects">Projects</a>
+      <a class="block py-2" href="#certificates">Certificates</a>
+      <a class="block py-2" href="#bildisha">Bildisha</a>
       <a class="block py-2" href="#skills">Interests</a>
       <a class="block py-2" href="#contact">Contact</a>
     </nav>
@@ -547,10 +584,10 @@
 
    <!-- Projects & Achievements Section -->
     <section id="projects" class="max-w-6xl mx-auto px-5 py-16">
-      <p class="text-xs uppercase tracking-widest text-cyan-400 font-mono mb-3">Engineering & Innovations</p>
+      <p class="text-xs uppercase tracking-widest text-cyan-400 font-mono mb-3">Projects</p>
       <div class="flex flex-wrap justify-between items-end gap-4 mb-9">
-        <h2 class="text-3xl sm:text-4xl font-bold text-white">Featured Projects & Honors</h2>
-        <span class="text-xs text-slate-500">Interactive prototypes & official awards</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white">Things I've Built</h2>
+        <span class="text-xs text-slate-500">Interactive prototypes and shipped projects</span>
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
@@ -587,32 +624,6 @@
           </div>
         </article>
 
-        <!-- 2. NASA Certificate Card -->
-        <article class="project-card glass rounded-2xl overflow-hidden flex flex-col justify-between border border-amber-500/30 hover:border-amber-400/60 transition-all duration-300 shadow-xl group">
-          <div>
-            <div class="relative w-full aspect-video overflow-hidden bg-slate-900">
-              <img src="r5.jpg" alt="NASA Space Apps Certificate" width="1280" height="1008" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-              <div class="absolute top-3 right-3">
-                <span class="text-[11px] font-semibold uppercase tracking-wider rounded-full px-3 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/30 backdrop-blur-md">Official Honor</span>
-              </div>
-            </div>
-            <div class="p-6">
-              <div class="flex flex-wrap gap-2 mb-3">
-                <span class="text-xs rounded-full px-3 py-1 bg-amber-400/10 text-amber-300 border border-amber-400/20">Global Nominee</span>
-              </div>
-              <h3 class="text-lg font-bold text-white mb-2 leading-snug">NASA Space Apps 2026 Certificate</h3>
-              <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                Official recognition and certificate awarded for successfully developing and submitting the LIFELOOP Mars simulation project.
-              </p>
-            </div>
-          </div>
-          <div class="px-6 pb-6 pt-0">
-            <a href="r5.jpg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-amber-400 hover:text-amber-300 font-medium group/link">
-              View Full Certificate <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i>
-            </a>
-          </div>
-        </article>
-
         <!-- 3. Autonomous Delivery Robot (r3.jpg) -->
         <article class="project-card glass rounded-2xl overflow-hidden flex flex-col justify-between border border-slate-700/50 hover:border-cyan-400/60 transition-all duration-300 shadow-xl group">
           <div>
@@ -640,7 +651,7 @@
         </article>
 
         <!-- 4. Personal Portfolio Website (r4.jpg) -->
-        <article class="project-card glass rounded-2xl overflow-hidden flex flex-col justify-between border border-slate-700/50 hover:border-cyan-400/60 transition-all duration-300 shadow-xl group md:col-span-3 lg:col-span-1">
+        <article class="project-card glass rounded-2xl overflow-hidden flex flex-col justify-between border border-slate-700/50 hover:border-cyan-400/60 transition-all duration-300 shadow-xl group">
           <div>
             <div class="relative w-full aspect-video overflow-hidden bg-slate-900">
               <img src="r4.jpg" alt="Personal Portfolio Website" width="1280" height="720" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
@@ -667,6 +678,127 @@
           </div>
         </article>
 
+        <!-- 5. NEXUS -->
+        <article class="project-card glass rounded-2xl overflow-hidden flex flex-col justify-between border border-slate-700/50 hover:border-cyan-400/60 transition-all duration-300 shadow-xl group">
+          <div>
+            <div class="relative w-full aspect-video overflow-hidden bg-slate-900 hero-grid grid place-items-center">
+              <span class="font-mono text-3xl font-bold tracking-[0.3em] text-cyan-300/70">NEXUS</span>
+              <div class="absolute top-3 right-3">
+                <span class="text-[11px] font-semibold uppercase tracking-wider rounded-full px-3 py-1 bg-cyan-400/20 text-cyan-300 border border-cyan-400/30 backdrop-blur-md">Accessibility</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="flex flex-wrap gap-2 mb-3">
+                <span class="tag">AI Vision</span>
+                <span class="tag">Speech</span>
+                <span class="tag">RTL Arabic</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2 leading-snug">NEXUS — Visual Assistant for Blind Users</h3>
+              <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                A web app that takes a camera frame or an uploaded photo, describes the scene out loud, reads text in Arabic and English, and answers spoken questions. Fully right-to-left for Arabic.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-0 flex flex-wrap items-center gap-4">
+            <a href="https://mostafaessamdev.github.io/nexus/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 font-medium group/link">
+              Open Live App <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i>
+            </a>
+            <a href="https://github.com/mostafaessamdev/nexus" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-slate-200 font-medium group/link">
+              Source <i data-lucide="code-2" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 6. Don't Look Back -->
+        <article class="project-card glass rounded-2xl overflow-hidden flex flex-col justify-between border border-slate-700/50 hover:border-cyan-400/60 transition-all duration-300 shadow-xl group">
+          <div>
+            <div class="relative w-full aspect-video overflow-hidden bg-slate-900 hero-grid grid place-items-center">
+              <span class="font-mono text-lg sm:text-xl font-bold tracking-[0.2em] text-rose-300/70 text-center px-4">DON'T LOOK BACK</span>
+              <div class="absolute top-3 right-3">
+                <span class="text-[11px] font-semibold uppercase tracking-wider rounded-full px-3 py-1 bg-rose-500/20 text-rose-300 border border-rose-500/30 backdrop-blur-md">Horror Game</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="flex flex-wrap gap-2 mb-3">
+                <span class="tag">Three.js</span>
+                <span class="tag">Game AI</span>
+                <span class="tag">Touch Controls</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2 leading-snug">DON'T LOOK BACK — Browser Horror Game</h3>
+              <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                A first-person horror game in the browser: five levels, an enemy that hunts you, a torch with a battery you have to manage, full settings, and touch controls so it plays on a phone. Built in Three.js with no art assets, everything procedural.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-0 flex flex-wrap items-center gap-4">
+            <a href="https://mostafaessamdev.github.io/dont-look-back/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 font-medium group/link">
+              Play in Browser <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Certificates -->
+    <section id="certificates" class="max-w-6xl mx-auto px-5 py-16">
+      <p class="text-xs uppercase tracking-widest text-cyan-400 font-mono mb-3">Certificates</p>
+      <div class="flex flex-wrap justify-between items-end gap-4 mb-9">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white">Certificates & Honours</h2>
+        <span class="text-xs text-slate-500">Official recognition</span>
+      </div>
+      <div class="grid gap-6 lg:grid-cols-2">
+        <article class="project-card glass rounded-2xl overflow-hidden border border-amber-500/30 hover:border-amber-400/60 transition-all duration-300 shadow-xl">
+          <div class="relative w-full aspect-video overflow-hidden bg-slate-900">
+            <img src="r5.jpg" alt="NASA Space Apps Certificate" width="1280" height="1008" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute top-3 right-3">
+              <span class="text-[11px] font-semibold uppercase tracking-wider rounded-full px-3 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/30 backdrop-blur-md">Official Honor</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs rounded-full px-3 py-1 bg-amber-400/10 text-amber-300 border border-amber-400/20">Global Nominee</span>
+            <h3 class="text-lg font-bold text-white mt-3 mb-2 leading-snug">NASA Space Apps 2026 Certificate</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-4">
+              Official recognition and certificate awarded for successfully developing and submitting the LIFELOOP Mars simulation project.
+            </p>
+            <a href="r5.jpg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-amber-400 hover:text-amber-300 font-medium group/link">
+              View Full Certificate <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bildisha -->
+    <section id="bildisha" class="max-w-6xl mx-auto px-5 py-16">
+      <div class="glass rounded-3xl p-7 sm:p-10">
+        <p class="text-xs uppercase tracking-widest text-cyan-400 font-mono mb-3">Company</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-5">Founder &amp; Owner of Bildisha</h2>
+        <p class="text-slate-300 leading-8 max-w-3xl">
+          Bildisha is a web and AI studio I founded in 2026, and I own it. It designs and builds
+          fast, clean websites, web apps and AI assistants for small businesses that sell across
+          borders. Fixed price, fixed date, and the person you talk to is the person who builds it.
+        </p>
+        <div class="grid sm:grid-cols-3 gap-4 mt-8">
+          <div class="rounded-2xl border border-slate-700/50 bg-slate-900/40 p-5">
+            <i data-lucide="code-2" class="w-6 h-6 text-cyan-300 mb-3"></i>
+            <h3 class="text-white font-semibold mb-1">Web development</h3>
+            <p class="text-sm text-slate-400 leading-6">Websites and web apps built by hand, fast and clean.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-700/50 bg-slate-900/40 p-5">
+            <i data-lucide="bot" class="w-6 h-6 text-cyan-300 mb-3"></i>
+            <h3 class="text-white font-semibold mb-1">AI assistants</h3>
+            <p class="text-sm text-slate-400 leading-6">AI features and assistants built into the sites.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-700/50 bg-slate-900/40 p-5">
+            <i data-lucide="globe" class="w-6 h-6 text-cyan-300 mb-3"></i>
+            <h3 class="text-white font-semibold mb-1">Clients outside Egypt</h3>
+            <p class="text-sm text-slate-400 leading-6">Working with small businesses that sell across borders.</p>
+          </div>
+        </div>
+        <a href="https://mostafaessamdev.github.io/bildisha/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/70 px-6 py-3 text-white hover:border-cyan-400 mt-8">
+          Visit Bildisha <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
       </div>
     </section>
 
