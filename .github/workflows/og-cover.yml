@@ -8,11 +8,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Decode share image
+      - name: Decode share image and point meta tags at it
         run: |
           base64 -d og-cover.b64 > og-cover.jpg
+          for f in index.html ar.html; do
+            sed -i 's#portfolio/ph.png">#portfolio/og-cover.jpg">#g' "$f"
+            sed -i 's#<meta property="og:image:width" content="1230">#<meta property="og:image:width" content="1200">#' "$f"
+            sed -i 's#<meta property="og:image:height" content="1278">#<meta property="og:image:height" content="630">#' "$f"
+          done
           git config user.name "Mostafa Essam"
           git config user.email "mostafa-essam-eng@users.noreply.github.com"
-          git add og-cover.jpg
-          git commit -m "Add og-cover.jpg share image"
+          git add og-cover.jpg index.html ar.html
+          git commit -m "Add og-cover.jpg share image and point share meta at it" || true
           git push
