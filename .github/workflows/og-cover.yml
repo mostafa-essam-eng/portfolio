@@ -1,0 +1,18 @@
+name: add-og-cover
+on:
+  push:
+permissions:
+  contents: write
+jobs:
+  make-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode share image
+        run: |
+          base64 -d og-cover.b64 > og-cover.jpg
+          git config user.name "Mostafa Essam"
+          git config user.email "mostafa-essam-eng@users.noreply.github.com"
+          git add og-cover.jpg
+          git commit -m "Add og-cover.jpg share image"
+          git push
