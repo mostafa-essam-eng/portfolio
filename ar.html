@@ -134,7 +134,9 @@
       }
     }
   </style>
-</head>
+<style>/* mobile: keep the section footer clear of the floating assistant button, and stop the CTA labels wrapping */
+@media (max-width:639px){#modlenta{padding-bottom:7.5rem}}
+</style></head>
 
 <body class="overflow-x-hidden selection:bg-cyan-400/30">
 
@@ -321,7 +323,7 @@
 
         <p class="relative mt-4 text-[13px] leading-7 text-slate-400">مودلنتا تبني مواقع وتطبيقات ويب سريعة ونظيفة للشركات الصغيرة اللي بتبيع عبر الحدود.</p>
 
-        <div class="relative mt-5 flex gap-2.5">
+        <div class="relative mt-5 flex flex-col sm:flex-row gap-2.5">
           <a href="https://mostafaessamdev.github.io/modlenta/" target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-l from-cyan-400 to-blue-600 px-3 py-3 text-[13px] font-semibold text-slate-950">
             ابدأ مشروع <i data-lucide="arrow-up-left" class="w-3.5 h-3.5"></i>
           </a>
