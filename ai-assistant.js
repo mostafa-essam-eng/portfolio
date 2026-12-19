@@ -112,12 +112,17 @@ var AI_KB = [
     links:[{t:'Email Mostafa',u:'mailto:mostafaessamm55@gmail.com'}] },
 
   { id:'about', k:['about you','about mostafa','who is mostafa','introduce yourself','tell me about yourself','your name','what do you do','background','مين مصطفى','عرفني بنفسك','نبذه عنك'],
-    a:{ en:"I'm Mostafa Essam — a preparatory engineering student at Pharos University in Alexandria, Egypt. I work on robotics, mechatronics and software, and I build websites and web apps for small businesses through my studio, Bildisha.",
-        ar:"أنا مصطفى عصام، طالب هندسة إعدادي في جامعة فاروس بالإسكندرية. بشتغل على الروبوتات والميكاترونكس والبرمجيات، وبعمل مواقع وتطبيقات ويب للشركات الصغيرة من خلال استوديو Bildisha." } },
+    a:{ en:"I'm Mostafa Essam — a preparatory engineering student at Pharos University in Alexandria, Egypt. I work on robotics, mechatronics and software, and I build websites and web apps for small businesses through my studio, Modlenta.",
+        ar:"أنا مصطفى عصام، طالب هندسة إعدادي في جامعة فاروس بالإسكندرية. بشتغل على الروبوتات والميكاترونكس والبرمجيات، وبعمل مواقع وتطبيقات ويب للشركات الصغيرة من خلال استوديو Modlenta." } },
 
   { id:'education', k:['study','studying','student','university','college','school','pharos','faculty','major','degree','education','what are you studying','بدرس','جامعه','جامعة','فاروس','كلية','تعليم'],
     a:{ en:"I'm in the preparatory year of engineering at Pharos University in Alexandria. That year is the foundation — mathematics, mechanics, physics, drawing and computer — before I specialise. I'm heading towards mechatronics and robotics.",
         ar:"أنا في السنة الإعدادية في كلية الهندسة بجامعة فاروس بالإسكندرية. السنة دي أساسية — رياضة، ميكانيكا، فيزياء، رسم، وكومبيوتر — قبل ما أتخصص. ومتجه ناحية الميكاترونكس والروبوتات." },
+    links:[{t:'Pharos University',u:'https://www.pua.edu.eg/'}] },
+
+  { id:'studylevel', w:1.6, k:['دراسه','الدراسه','دراسته','دراستي','دراسي','الدراسي','مستواه','مستواه الدراسي','مستواي','مستوي','مستوى','درجات','درجاته','معدله','بيدرس كويس','دراسيا','مستواه في الدراسه','مستواه في الدراسة','دراسته ايه','مستواه ايه','his studies','his study','study level','studies level','academic level','academic standing','how is his studying','how is he doing in his studies','what is his level in studies','his grades','his gpa'],
+    a:{ en:"I'm an engineering student at Pharos University in Alexandria. This term I'm taking mathematics, mechanics, physics, engineering drawing and computer. Grades and marks stay private, so what I show instead is the work on this page.",
+        ar:"أنا طالب هندسة في جامعة فاروس بالإسكندرية. الترم ده عندي رياضة وميكانيكا وفيزياء ورسم هندسي وكومبيوتر. والدرجات مش بنشرها، فاللي بعرضه بدالها هو الشغل اللي في الصفحة دي." },
     links:[{t:'Pharos University',u:'https://www.pua.edu.eg/'}] },
 
   { id:'courses', k:['courses','subjects','classes','this term','semester','what do you study now','مواد','كورسات','ترم','بتدرس ايه'],
@@ -161,14 +166,14 @@ var AI_KB = [
         ar:"Pharos Drive لعبة سواقة بالـ3D عملتها على خريطة جامعتي، فيها مهام ومحل عربيات. المشروع ده اللي اتعلمت منه أكتر حاجة في تطوير الألعاب، ولسه شغال عليه." },
     links:[{t:'Play Pharos Drive',u:'https://mostafaessamdev.github.io/pharos-drive/'}] },
 
-  { id:'bildisha', w:2.0, k:['bildisha','company','studio','agency','business','founder','owner','your company','شركة','استوديو','مؤسس','شركتك'],
-    a:{ en:"Bildisha is a web and AI studio I founded in 2026 and own. It builds websites, web apps and AI assistants for small businesses that sell across borders — fixed price, fixed date, and the person you talk to is the person who builds it.",
-        ar:"Bildisha استوديو ويب وذكاء اصطناعي أسسته في 2026 وبملكه. بيعمل مواقع وتطبيقات ويب ومساعدين بالذكاء الاصطناعي للشركات الصغيرة اللي بتبيع عبر الحدود — سعر ثابت وميعاد ثابت، واللي بتكلمه هو اللي بيبني." },
-    links:[{t:'Visit Bildisha',u:'https://mostafaessamdev.github.io/bildisha/'}] },
+  { id:'modlenta', w:2.0, k:['modlenta','مودلنتا','bildisha','بلديشا','company','studio','agency','business','founder','owner','your company','شركة','استوديو','مؤسس','شركتك'],
+    a:{ en:"Modlenta is a web and AI studio I founded in 2026 and own. It builds websites, web apps and AI assistants for small businesses that sell across borders — fixed price, fixed date, and the person you talk to is the person who builds it.",
+        ar:"Modlenta استوديو ويب وذكاء اصطناعي أسسته في 2026 وبملكه. بيعمل مواقع وتطبيقات ويب ومساعدين بالذكاء الاصطناعي للشركات الصغيرة اللي بتبيع عبر الحدود — سعر ثابت وميعاد ثابت، واللي بتكلمه هو اللي بيبني." },
+    links:[{t:'Visit Modlenta',u:'https://mostafaessamdev.github.io/modlenta/'}] },
 
   { id:'hire', k:['hire','freelance','work with you','build me','quote','available','open to work','services','can you build','project for me','internship','collaborate on','اشتغل معاك','فريلانس','خدمات','شغل','تدريب','تعملي موقع','هتعمللي','تبنيلي','ويب سايت'],
-    a:{ en:"I take on website and web app work through Bildisha, and I'm open to internships and student collaborations. Tell me what you need and I'll come back with a scope and a fixed price. Email is the fastest route: mostafaessamm55@gmail.com.",
-        ar:"بشتغل على مواقع وتطبيقات ويب من خلال Bildisha، ومنفتح للتدريب والتعاون الطلابي. قولي محتاج إيه وأنا أرجعللك بالنطاق وسعر ثابت. الإيميل أسرع طريق: mostafaessamm55@gmail.com." },
+    a:{ en:"I take on website and web app work through Modlenta, and I'm open to internships and student collaborations. Tell me what you need and I'll come back with a scope and a fixed price. Email is the fastest route: mostafaessamm55@gmail.com.",
+        ar:"بشتغل على مواقع وتطبيقات ويب من خلال Modlenta، ومنفتح للتدريب والتعاون الطلابي. قولي محتاج إيه وأنا أرجعللك بالنطاق وسعر ثابت. الإيميل أسرع طريق: mostafaessamm55@gmail.com." },
     links:[{t:'Email Mostafa',u:'mailto:mostafaessamm55@gmail.com'}] },
 
   { id:'price', k:['price','cost','how much','budget','fees','pricing','charge','what do you charge','site cost','سعر','تكلفة','بكام','فلوس'],
@@ -187,8 +192,8 @@ var AI_KB = [
     links:[{t:'Email Mostafa',u:'mailto:mostafaessamm55@gmail.com'}] },
 
   { id:'code', k:['code','source code','github repo','open source','see the code','الكود','سورس','جيت هاب'],
-    a:{ en:"All of it is public on GitHub — mostafa-essam-eng for this site, mostafaessamdev for NEXUS, DON'T LOOK BACK and Bildisha. You can read exactly how anything on this page works.",
-        ar:"كله متاح على جيت هاب — mostafa-essam-eng للموقع ده، وmostafaessamdev لـNEXUS وDON'T LOOK BACK وBildisha. تقدر تقرا إزاي أي حاجة في الصفحة دي شغالة." },
+    a:{ en:"All of it is public on GitHub — mostafa-essam-eng for this site, mostafaessamdev for NEXUS, DON'T LOOK BACK and Modlenta. You can read exactly how anything on this page works.",
+        ar:"كله متاح على جيت هاب — mostafa-essam-eng للموقع ده، وmostafaessamdev لـNEXUS وDON'T LOOK BACK وModlenta. تقدر تقرا إزاي أي حاجة في الصفحة دي شغالة." },
     links:[{t:'mostafa-essam-eng',u:'https://github.com/mostafa-essam-eng'},{t:'mostafaessamdev',u:'https://github.com/mostafaessamdev'}] },
 
   { id:'certificates', k:['certificate','award','honour','honor','recognition','nasa certificate','شهادة','شهادات','جوايز','تكريم'],
@@ -210,8 +215,8 @@ var AI_KB = [
     links:[{t:'العربية',u:'ar.html'}] },
 
   { id:'location', k:['where','location','alexandria','egypt','city','based','remote','فين','اسكندرية','مصر','مكان'],
-    a:{ en:"I'm in Alexandria, Egypt, and I work remotely — most of Bildisha's clients are outside Egypt.",
-        ar:"أنا في الإسكندرية، مصر، وبشتغل ريموت — معظم عملاء Bildisha بره مصر." } },
+    a:{ en:"I'm in Alexandria, Egypt, and I work remotely — most of Modlenta's clients are outside Egypt.",
+        ar:"أنا في الإسكندرية، مصر، وبشتغل ريموت — معظم عملاء Modlenta بره مصر." } },
 
   { id:'goals', k:['goal','future','dream','plans','ambition','why engineering','why robotics','aim','هدف','مستقبل','طموح','ليه هندسة'],
     a:{ en:"I want to build machines that do something useful in the real world — that's why mechatronics, where the mechanical part and the code have to agree. Long term I want my own engineering and software company.",
@@ -235,8 +240,8 @@ var AI_KB = [
         ar:"مش بنشر الدرجات. اللي أقدر أوريه هو الشغل: المشاريع اللي في الصفحة وشهادة NASA Space Apps." } },
 
   { id:'clients', k:['how many clients','client numbers','how many customers','revenue','how many projects','portfolio size','كم عميل','عملاء','مبيعات'],
-    a:{ en:"I don't publish client numbers or revenue. Bildisha is new — founded in 2026 — and the work speaks on its own page.",
-        ar:"مش بنشر أرقام عملاء أو إيرادات. Bildisha لسه جديدة — اتأسست 2026 — والشغل بيتكلم عن نفسه في صفحتها." } },
+    a:{ en:"I don't publish client numbers or revenue. Modlenta is new — founded in 2026 — and the work speaks on its own page.",
+        ar:"مش بنشر أرقام عملاء أو إيرادات. Modlenta لسه جديدة — اتأسست 2026 — والشغل بيتكلم عن نفسه في صفحتها." } },
 
   { id:'team', k:['team','teamwork','work in a team','collaboration','people you work with','selin hamdy','selin','فريق','تعاون'],
     a:{ en:"LIFELOOP was a team build — NovaLoop, led by Selin Hamdy, with me as core developer. I like teams where I own one piece from start to finish and someone else owns the next.",
@@ -260,13 +265,13 @@ var AI_KB = [
 ];
 
 var AI_FALLBACK = {
-  en:"I don't have that on my profile, and I'd rather say so than guess. Email Mostafa directly at mostafaessamm55@gmail.com — or ask me about his studies, his projects, Bildisha, or how to reach him.",
-  ar:"الحاجة دي مش موجودة في بياناته، وأفضل أقول كده بدل ما أخمّن. ابعتله على mostafaessamm55@gmail.com — أو اسألني عن دراسته أو مشاريعه أو Bildisha أو إزاي تكلمه."
+  en:"I don't have that on my profile, and I'd rather say so than guess. Email Mostafa directly at mostafaessamm55@gmail.com — or ask me about his studies, his projects, Modlenta, or how to reach him.",
+  ar:"الحاجة دي مش موجودة في بياناته، وأفضل أقول كده بدل ما أخمّن. ابعتله على mostafaessamm55@gmail.com — أو اسألني عن دراسته أو مشاريعه أو Modlenta أو إزاي تكلمه."
 };
 
 var AI_CHIPS = {
-  en:['What have you built?','What are you studying?','What is Bildisha?','How can I reach you?'],
-  ar:['عملت إيه؟','بتدرس إيه؟','إيه هي Bildisha؟','إزاي أكلمك؟']
+  en:['What have you built?','What are you studying?','What is Modlenta?','How can I reach you?'],
+  ar:['عملت إيه؟','بتدرس إيه؟','إيه هي مودلنتا؟','إزاي أكلمك؟']
 };
 
 function aiNorm(s){
@@ -361,12 +366,12 @@ function aiAnswer(text){
 
 var AI_CHAT = [
   { re:/(love you|i love|بحبك|احبك|أحبك|حبك|بعشقك)/, en:"That's kind of you 🙂 I'm his AI assistant, not him, but I'll take the compliment. Ask me about his work and I'll answer properly.", ar:"ده لطف منك 🙂 أنا مساعده الذكي مش هو، بس وصلت. اسألني عن شغله وأنا أجاوبك بجد." },
-  { re:/(how are you|كيفك|ازيك|إزيك|عامل ايه)/, en:"Running well, thanks. More useful: ask me about his projects, Bildisha, or what he is studying this term.", ar:"شغال تمام، شكرًا. الأهم: اسألني عن مشاريعه أو Bildisha أو بيدرس إيه الترم ده." },
+  { re:/(how are you|كيفك|ازيك|إزيك|عامل ايه)/, en:"Running well, thanks. More useful: ask me about his projects, Modlenta, or what he is studying this term.", ar:"شغال تمام، شكرًا. الأهم: اسألني عن مشاريعه أو Modlenta أو بيدرس إيه الترم ده." },
   { re:/(are you human|are you real|are you a person|انت حقيقي|انت انسان|إنت بشر)/, en:"No - I'm the AI assistant on this portfolio. If you want him directly, his email is mostafaessamm55@gmail.com and he answers it himself.", ar:"لا — أنا المساعد الذكي اللي في البورتفوليو. لو عايزه هو، إيميله mostafaessamm55@gmail.com وهو اللي بيرد." },
   { re:/(stupid|useless|غبي|فاشل|زفت)/, en:"Fair enough. If you're here about work, tell me what you're building and I'll tell you how he would approach it.", ar:"ماشي. لو جاي بخصوص شغل، قولي بتعمل إيه وأنا أقولك هو هيتعامل معاه إزاي." },
   { re:/(joke|نكتة|ضحكني)/, en:"I'm better at projects than punchlines. Ask me what he built for NASA and I'll make that interesting instead.", ar:"أنا أحسن في المشاريع من النكت. اسألني عمل إيه في ناسا وأنا أخليها مشوقة." },
   { re:/(who made you|who built you|مين عملك|مين عاملك)/, en:"He did - I'm part of this site, coded into the page. The words come from a free public AI model; the facts come from his own profile.", ar:"هو — أنا جزء من الموقع ده ومكتوب في الصفحة. الكلام من موديل ذكاء اصطناعي عام ومجاني، والمعلومات من بياناته هو." },
-  { re:/(good job|nice site|حلو الموقع|الموقع حلو|عاش)/, en:"Thanks - he coded this site by hand. Want the short tour? Projects, Bildisha, or how to reach him.", ar:"شكرًا — هو كاتب الموقع بإيده. تحب جولة سريعة؟ المشاريع، Bildisha، أو إزاي تكلمه." }
+  { re:/(good job|nice site|حلو الموقع|الموقع حلو|عاش)/, en:"Thanks - he coded this site by hand. Want the short tour? Projects, Modlenta, or how to reach him.", ar:"شكرًا — هو كاتب الموقع بإيده. تحب جولة سريعة؟ المشاريع، Modlenta، أو إزاي تكلمه." }
 ];
 
 function aiChatFallback(text){
@@ -379,8 +384,8 @@ function aiChatFallback(text){
   return {
     id: 'chat-generic',
     text: lang === 'ar'
-      ? 'مش متأكد من الحاجة دي بصراحة. اللي أقدر أتكلم فيه: مشاريعه، Bildisha، دراسته، وإزاي توصله — تحب نبدأ بإيه؟'
-      : "I'm not sure about that one, honestly. What I can talk about properly: his projects, Bildisha, his studies, and how to reach him - which would you like?",
+      ? 'مش متأكد من الحاجة دي بصراحة. اللي أقدر أتكلم فيه: مشاريعه، Modlenta، دراسته، وإزاي توصله — تحب نبدأ بإيه؟'
+      : "I'm not sure about that one, honestly. What I can talk about properly: his projects, Modlenta, his studies, and how to reach him - which would you like?",
     links: [{ t: lang === 'ar' ? 'ابعت إيميل' : 'Email Mostafa', u: 'mailto:mostafaessamm55@gmail.com' }]
   };
 }
@@ -415,7 +420,7 @@ var AI_HOSTILE = [
     en:[
       "Useless is a strong word for something you haven't tested yet. Ask me about his projects, then decide.",
       "I'm the only thing on this page that answers back at 3am. I'll take my chances.",
-      "Noted. Now the useful part: his projects, Bildisha, or how to reach him - pick one."
+      "Noted. Now the useful part: his projects, Modlenta, or how to reach him - pick one."
     ] },
 
   { id:'stupid', k:['غبي','غبية','اهبل','هبلة','مجنون','معتوه','سخيف','stupid','dumb','idiot','moron','brainless','clown'],
@@ -521,11 +526,11 @@ var AI_PROFILE = [
   '  * Pharos Drive - 3D driving game built on a map of his own campus, with missions and a car shop, still in progress. https://mostafaessamdev.github.io/pharos-drive/',
   '  * Autonomous delivery robot - student project: autonomous movement, obstacle avoidance, a robotic arm, 3D printed parts, still in development.',
   '  * This portfolio site - hand-coded HTML, CSS and JavaScript on GitHub Pages.',
-  '- Company: Bildisha, a web and AI studio he founded in 2026 and owns. It builds websites, web apps and AI assistants for small businesses that sell across borders. Fixed price, fixed date, and the person you talk to is the person who builds it. https://mostafaessamdev.github.io/bildisha/',
+  '- Company: Modlenta, a web and AI studio he founded in 2026 and owns. It builds websites, web apps and AI assistants for small businesses that sell across borders. Fixed price, fixed date, and the person you talk to is the person who builds it. https://mostafaessamdev.github.io/modlenta/',
   '- Certificate: NASA Space Apps 2026 participation certificate for LIFELOOP.',
   '- Contact: mostafaessamm55@gmail.com, https://www.linkedin.com/in/mostafa-essam-801929439/, https://github.com/mostafa-essam-eng',
   '- Languages: Arabic first, works in English.',
-  '- Availability: takes freelance website and web-app work through Bildisha, and is open to internships and student collaborations.',
+  '- Availability: takes freelance website and web-app work through Modlenta, and is open to internships and student collaborations.',
   '- Never published, never invent: prices, client counts, revenue, grades or GPA, delivery dates, personal details.'
 ].join('\n');
 
@@ -534,6 +539,8 @@ var AI_RULES = [
   'Speak in the first person about Mostafa ("I study at Pharos", "I built NEXUS"), the way he would introduce himself. Never claim to be a human, and never claim he is typing.',
   'Answer in the language the visitor used: Arabic question, Arabic answer (Egyptian-friendly); English question, English answer.',
   'Use only the profile facts below. Never invent anything about him, his work, his numbers or his plans.',
+  'The company is called Modlenta. Use that name; never call it anything else.',
+  'Never say you are unsure what he studies: he is an engineering student at Pharos University in Alexandria. Say that plainly, and keep grades and marks private.',
   'Never quote prices or delivery dates: say pricing depends on scope and that he sends a fixed price after hearing what is needed.',
   'If you do not know something, say so in one short line, then offer what you do know or ask a useful follow-up. Never answer with only "email him" - keep the conversation going.',
   'Be brief: 2 to 4 sentences. No headings, no bullet lists longer than three items, at most one emoji.',
@@ -743,8 +750,8 @@ var AI_MODEL = (function () {
     var ar = chipLang() === 'ar';
     addBot({
       text: ar
-        ? 'أهلاً — أنا المساعد الذكي بتاع مصطفى. اسألني أي حاجة: مشاريعه، Bildisha، دراسته، أو إزاي تشتغل معاه.'
-        : "Hi — I'm Mostafa's AI assistant. Ask me anything: his projects, Bildisha, his studies, or what it's like to work with him.",
+        ? 'أهلاً — أنا المساعد الذكي بتاع مصطفى. اسألني أي حاجة: مشاريعه، Modlenta، دراسته، أو إزاي تشتغل معاه.'
+        : "Hi — I'm Mostafa's AI assistant. Ask me anything: his projects, Modlenta, his studies, or what it's like to work with him.",
       links: []
     });
   }
